@@ -18,8 +18,16 @@ dependencies {
 
 kotlin {
     jvmToolchain(21)
+    target {
+        withSourcesJar()
+    }
 }
 
 tasks.test {
     useJUnitPlatform()
+
+    doLast {
+        logger.debug("finished testing in ${project.displayName}")
+        Thread.sleep(10_000)
+    }
 }

@@ -1,60 +1,36 @@
 package com.gildedrose
 
 class GildedRose(
-    @JvmField
-    var items: Array<Item>
+    val items: Array<Item>,
 ) {
+
     fun updateQuality() {
-        for (item in items) {
-            if (item.name != "Aged Brie"
-                && item.name != "Backstage passes to a TAFKAL80ETC concert"
-            ) {
-                if (item.quality > 0) {
-                    if (item.name != "Sulfuras, Hand of Ragnaros") {
-                        item.quality -= 1
-                    }
-                }
-            } else {
-                if (item.quality < 50) {
-                    item.quality += 1
+        items.forEach { item ->
+            val update = getUpdatedItem(item.asState())
+            applyUpdate(item, update)
+        }
+    }
 
-                    if (item.name == "Backstage passes to a TAFKAL80ETC concert") {
-                        if (item.sellIn < 11) {
-                            if (item.quality < 50) {
-                                item.quality += 1
-                            }
-                        }
+    private fun applyUpdate(item: Item, update: ItemState) {
+        item.name = update.name
+        item.sellIn = update.sellIn
+        item.quality = update.quality
+    }
 
-                        if (item.sellIn < 6) {
-                            if (item.quality < 50) {
-                                item.quality += 1
-                            }
-                        }
-                    }
-                }
-            }
+    private fun getUpdatedItem(item: ItemState): ItemState {
+        return getHandler(item).apply(item)
+    }
 
-            if (item.name != "Sulfuras, Hand of Ragnaros") {
-                item.sellIn -= 1
-            }
+    /** Fetching a [ItemHandler] for [item]. */
+    private fun getHandler(item: ItemState): ItemHandler {
+        val item = Item(item.name, item.sellIn, item.quality)
 
-            if (item.sellIn < 0) {
-                if (item.name != "Aged Brie") {
-                    if (item.name != "Backstage passes to a TAFKAL80ETC concert") {
-                        if (item.quality > 0) {
-                            if (item.name != "Sulfuras, Hand of Ragnaros") {
-                                item.quality -= 1
-                            }
-                        }
-                    } else {
-                        item.quality = 0
-                    }
-                } else {
-                    if (item.quality < 50) {
-                        item.quality += 1
-                    }
-                }
-            }
+        return when {
+            item.name.startsWith("Conjured") -> ConjuredItemHandler
+            item.name == "Backstage passes to a TAFKAL80ETC concert" -> TicketItemHandler
+            item.name == "Sulfuras, Hand of Ragnaros" -> LegendaryItemHandler
+            item.name == "Aged Brie" -> AgedItemHandler
+            else -> RegularItemHandler
         }
     }
 }
