@@ -1,17 +1,14 @@
-package com.gildedrose;
+package com.gildedrose
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Test
+import kotlin.test.assertEquals
 
-org.junit.jupiter.api.Assertions.assertEquals;
-
-class GildedRoseTest {
-
+internal class GildedRoseTest {
     @Test
-    void foo() {
-        Item[] items = new Item[] { new Item("foo", 0, 0) };
-        GildedRose app = new GildedRose(items);
-        app.updateQuality();
-        assertEquals("fixme", app.items[0].name);
+    fun foo() {
+        val items = arrayOf(Item("foo", 0, 0))
+        val app = GildedRose(items)
+        app.updateQuality()
+        assertEquals("fixme", app.items[0].name)
     }
-
 }
