@@ -99,7 +99,7 @@ internal class GildedRoseTest {
     }
 
     @Test
-    @Disabled("Blocked due to a bug in agedBrie test function")
+    @Disabled("Blocked due to bug in agedBrie test")
     fun `quality value of aged brie increases`() {
         val items = arrayOf( Item("Aged Brie", 2, 3))
         val app = GildedRose(items)
@@ -154,7 +154,7 @@ internal class GildedRoseTest {
     }
 
     @Test
-    @Disabled("Blocked due to a bug in `quality value of backstage passes increases` test function")
+    @Disabled("Blocked due to bug in `quality value of backstage passes increases` test")
     fun `quality value of backstage passes increases by 2 when sellIn value is equal to or less than 10 and greater than or equal to 6`() {
         val items = arrayOf(
             Item("Backstage passes to a TAFKAL80ETC concert", 12, 2),
@@ -182,7 +182,7 @@ internal class GildedRoseTest {
     }
 
     @Test
-    @Disabled("Blocked due to a bug in `quality value of backstage passes increases` test function")
+    @Disabled("Blocked due to bug in `quality value of backstage passes increases` test")
     fun `quality value of backstage passes increases by 3 when sellIn value is equal to or less than 5 and greater than or equal to 0`() {
         val items = arrayOf(
             Item("Backstage passes to a TAFKAL80ETC concert", 7, 2),
@@ -210,7 +210,7 @@ internal class GildedRoseTest {
     }
 
     @Test
-    @Disabled("Blocked due to a bug in `quality value of backstage passes increases` test function")
+    @Disabled("Blocked due to bug in `quality value of backstage passes increases` test")
     fun `quality value of backstage passses drops to 0 when sellIn value is less than 0`() {
         val items = arrayOf(
             Item("Backstage passes to a TAFKAL80ETC concert", 2, 3),
